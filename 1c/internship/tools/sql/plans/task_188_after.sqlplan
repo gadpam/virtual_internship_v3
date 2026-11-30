@@ -1,0 +1,17 @@
+Limit  (cost=2555.96..2556.01 rows=20 width=68) (actual time=10.138..10.142 rows=20 loops=1)
+  Buffers: shared hit=228
+  ->  Sort  (cost=2555.96..2580.82 rows=9941 width=68) (actual time=10.136..10.138 rows=20 loops=1)
+        Sort Key: (sum(amount)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=228
+        ->  GroupAggregate  (cost=0.42..2291.44 rows=9941 width=68) (actual time=0.056..9.985 rows=500 loops=1)
+              Group Key: product_id
+              Buffers: shared hit=225
+              ->  Index Only Scan using perf188_movements_wh_product_idx on movements_indexed  (cost=0.42..1809.32 rows=44400 width=15) (actual time=0.032..4.223 rows=45000 loops=1)
+                    Index Cond: (warehouse = 7)
+                    Heap Fetches: 0
+                    Buffers: shared hit=225
+Planning:
+  Buffers: shared hit=110
+Planning Time: 0.409 ms
+Execution Time: 10.180 ms
