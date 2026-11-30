@@ -217,11 +217,11 @@
 | task_196. Мониторинг кластера 1С и СУБД: что смотреть ежедневно | `internship/documentation/operations/monitoring.md` [есть] |
 | task_197. Обслуживание базы 1С: ТИИ, регистры, журналы, чистка | `internship/documentation/operations/monthly_maintenance.md` [есть] |
 | task_198. Работа с администраторами: SLA, окна, эскалации | `internship/documentation/operations/raci_and_sla.md` [есть] |
-| task_199. Архитектура кластера 1С: серверы, процессы, соединения | `internship/documentation/architecture/deployment.md` [создаётся] |
-| task_200. Профиль нагрузки: кто, когда и сколько | `internship/documentation/performance/load_profile.md` [создаётся] |
-| task_201. Полный нагрузочный прогон: целевая и пиковая нагрузка | `internship/documentation/performance/load_q3.md` [создаётся] |
-| task_202. Capacity planning: что будет через год | `internship/documentation/operations/capacity_plan.md` [создаётся] |
-| task_203. Профили производительности: тонкая настройка платформы | `internship/documentation/operations/platform_params.md` [создаётся] |
+| task_199. Архитектура кластера 1С: серверы, процессы, соединения | `internship/documentation/architecture/deployment.md` [есть] |
+| task_200. Профиль нагрузки: кто, когда и сколько | `internship/documentation/performance/load_profile.md` [есть] |
+| task_201. Полный нагрузочный прогон: целевая и пиковая нагрузка | `internship/documentation/performance/load_q3.md` [есть] |
+| task_202. Capacity planning: что будет через год | `internship/documentation/operations/capacity_plan.md` [есть] |
+| task_203. Профили производительности: тонкая настройка платформы | `internship/documentation/operations/platform_params.md` [есть] |
 | task_204. Кейс «система легла»: расследование полного инцидента | `internship/documentation/operations/postmortems/` [есть] |
 | task_205. Витрины в СУБД: схема, наполнение, инкрементальность | `internship/tools/sql/marts/` [есть] |
 | task_206. Семантический слой: одно определение метрики для всех | `internship/documentation/analytics/metrics_dictionary.md` [есть] |
