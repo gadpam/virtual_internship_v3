@@ -1,0 +1,13 @@
+BEGIN;
+SELECT product_id
+FROM load201.stock
+WHERE product_id IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)
+ORDER BY product_id
+FOR UPDATE;
+INSERT INTO load201.movements (period, warehouse, product_id, qty, amount)
+SELECT DATE '2026-01-10', 1, product_id, 1, 10
+FROM load201.stock
+WHERE product_id IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12);
+UPDATE load201.stock SET qty = qty - 1
+WHERE product_id IN (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12);
+COMMIT;

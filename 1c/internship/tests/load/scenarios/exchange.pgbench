@@ -1,0 +1,14 @@
+BEGIN;
+INSERT INTO load201.queue (contour, status)
+VALUES ('shop', 'pending');
+UPDATE load201.queue
+SET status = 'done'
+WHERE id = (
+    SELECT id
+    FROM load201.queue
+    WHERE status = 'pending'
+    ORDER BY id
+    FOR UPDATE SKIP LOCKED
+    LIMIT 1
+);
+COMMIT;
