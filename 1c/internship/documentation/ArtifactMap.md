@@ -212,11 +212,11 @@
 | task_191. Кеширование, пул соединений и цена серверных вызовов | `internship/documentation/performance/client_server.md` [есть] |
 | task_192. Оптимизация проведения документов и регистров под нагрузкой | `internship/documentation/performance/posting_load.md` [есть] |
 | task_193. Резервное копирование: схема, расписание, проверка | `internship/tools/sql/backup/` [есть] |
-| task_194. Восстановление после сбоя: сценарии и репетиция | `internship/documentation/operations/disaster_recovery.md` [создаётся] |
+| task_194. Восстановление после сбоя: сценарии и репетиция | `internship/documentation/operations/disaster_recovery.md` [есть] |
 | task_195. Обслуживание СУБД: индексы, статистика, integrity check | `internship/tools/sql/maintenance/` [есть] |
-| task_196. Мониторинг кластера 1С и СУБД: что смотреть ежедневно | `internship/documentation/operations/monitoring.md` [создаётся] |
-| task_197. Обслуживание базы 1С: ТИИ, регистры, журналы, чистка | `internship/documentation/operations/monthly_maintenance.md` [создаётся] |
-| task_198. Работа с администраторами: SLA, окна, эскалации | `internship/documentation/operations/raci_and_sla.md` [создаётся] |
+| task_196. Мониторинг кластера 1С и СУБД: что смотреть ежедневно | `internship/documentation/operations/monitoring.md` [есть] |
+| task_197. Обслуживание базы 1С: ТИИ, регистры, журналы, чистка | `internship/documentation/operations/monthly_maintenance.md` [есть] |
+| task_198. Работа с администраторами: SLA, окна, эскалации | `internship/documentation/operations/raci_and_sla.md` [есть] |
 | task_199. Архитектура кластера 1С: серверы, процессы, соединения | `internship/documentation/architecture/deployment.md` [создаётся] |
 | task_200. Профиль нагрузки: кто, когда и сколько | `internship/documentation/performance/load_profile.md` [создаётся] |
 | task_201. Полный нагрузочный прогон: целевая и пиковая нагрузка | `internship/documentation/performance/load_q3.md` [создаётся] |
