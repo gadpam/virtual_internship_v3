@@ -206,11 +206,11 @@
 | task_185. Tempdb, журнал транзакций и почему база «растёт» | `internship/documentation/operations/sql_capacity.md` [есть] |
 | task_186. Внешние соединения и ODBC из 1С: когда оправданы | `internship/documentation/integrations/db_link.md` [есть] |
 | task_187. Чтение плана выполнения: что там искать | `internship/tools/sql/plans/` [есть] |
-| task_188. Индексы: что ускорить и за что заплатить | `internship/documentation/performance/index_task_188.md` [создаётся] |
+| task_188. Индексы: что ускорить и за что заплатить | `internship/documentation/performance/index_task_188.md` [есть] |
 | task_189. Статистика и параметризация: почему план «прыгает» | `internship/tools/sql/diagnostics/` [есть] |
 | task_190. Тяжёлый запрос из жизни: разбор и оптимизация «отчёта директора» | `internship/documentation/performance/` [есть] |
-| task_191. Кеширование, пул соединений и цена серверных вызовов | `internship/documentation/performance/client_server.md` [создаётся] |
-| task_192. Оптимизация проведения документов и регистров под нагрузкой | `internship/documentation/performance/posting_load.md` [создаётся] |
+| task_191. Кеширование, пул соединений и цена серверных вызовов | `internship/documentation/performance/client_server.md` [есть] |
+| task_192. Оптимизация проведения документов и регистров под нагрузкой | `internship/documentation/performance/posting_load.md` [есть] |
 | task_193. Резервное копирование: схема, расписание, проверка | `internship/tools/sql/backup/` [есть] |
 | task_194. Восстановление после сбоя: сценарии и репетиция | `internship/documentation/operations/disaster_recovery.md` [создаётся] |
 | task_195. Обслуживание СУБД: индексы, статистика, integrity check | `internship/tools/sql/maintenance/` [есть] |
