@@ -1,0 +1,31 @@
+Limit  (cost=93836.53..93836.58 rows=20 width=72) (actual time=246.131..246.944 rows=20 loops=1)
+  Buffers: shared hit=7370
+  ->  Sort  (cost=93836.53..94086.53 rows=100000 width=72) (actual time=246.129..246.939 rows=20 loops=1)
+        Sort Key: (sum(amount)) DESC
+        Sort Method: top-N heapsort  Memory: 27kB
+        Buffers: shared hit=7370
+        ->  Finalize GroupAggregate  (cost=63340.60..91175.57 rows=100000 width=72) (actual time=209.023..244.342 rows=10000 loops=1)
+              Group Key: warehouse, product_id
+              Buffers: shared hit=7367
+              ->  Gather Merge  (cost=63340.60..86675.57 rows=200000 width=72) (actual time=209.004..221.929 rows=30000 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=7367
+                    ->  Sort  (cost=62340.58..62590.58 rows=100000 width=72) (actual time=197.243..199.077 rows=10000 loops=3)
+                          Sort Key: warehouse, product_id
+                          Sort Method: quicksort  Memory: 1947kB
+                          Buffers: shared hit=7367
+                          Worker 0:  Sort Method: quicksort  Memory: 1947kB
+                          Worker 1:  Sort Method: quicksort  Memory: 1947kB
+                          ->  Partial HashAggregate  (cost=43550.94..49933.76 rows=100000 width=72) (actual time=185.164..191.884 rows=10000 loops=3)
+                                Group Key: warehouse, product_id
+                                Planned Partitions: 8  Batches: 1  Memory Usage: 7313kB
+                                Buffers: shared hit=7353
+                                Worker 0:  Batches: 1  Memory Usage: 7313kB
+                                Worker 1:  Batches: 1  Memory Usage: 7313kB
+                                ->  Parallel Seq Scan on movements m  (cost=0.00..11519.67 rows=416667 width=19) (actual time=0.008..37.728 rows=333333 loops=3)
+                                      Buffers: shared hit=7353
+Planning:
+  Buffers: shared hit=135
+Planning Time: 0.355 ms
+Execution Time: 247.664 ms

@@ -1,0 +1,7 @@
+Index Scan using products_pkey on products  (cost=0.29..8.30 rows=1 width=27) (actual time=0.011..0.011 rows=1 loops=1)
+  Index Cond: (id = 4242)
+  Buffers: shared hit=3
+Planning:
+  Buffers: shared hit=67
+Planning Time: 0.263 ms
+Execution Time: 0.035 ms
