@@ -1,0 +1,12 @@
+SET
+PREPARE
+Finalize GroupAggregate  (cost=8177.19..8312.19 rows=1000 width=36)
+  Group Key: product_id
+  ->  Gather Merge  (cost=8177.19..8292.19 rows=1000 width=36)
+        Workers Planned: 1
+        ->  Sort  (cost=7177.18..7179.68 rows=1000 width=36)
+              Sort Key: product_id
+              ->  Partial HashAggregate  (cost=7114.85..7127.35 rows=1000 width=36)
+                    Group Key: product_id
+                    ->  Parallel Seq Scan on sniff_events  (cost=0.00..6379.54 rows=147062 width=10)
+                          Filter: (warehouse = $1)

@@ -1,0 +1,17 @@
+Limit  (cost=5.36..5.41 rows=17 width=36) (actual time=0.103..0.105 rows=10 loops=1)
+  Buffers: shared hit=7
+  ->  Sort  (cost=5.36..5.41 rows=17 width=36) (actual time=0.101..0.103 rows=10 loops=1)
+        Sort Key: (sum(amount)) DESC
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=7
+        ->  GroupAggregate  (cost=0.42..5.02 rows=17 width=36) (actual time=0.053..0.063 rows=10 loops=1)
+              Group Key: product_id
+              Buffers: shared hit=4
+              ->  Index Only Scan using perf189_sniff_wh_product_idx on sniff_events  (cost=0.42..4.72 rows=17 width=10) (actual time=0.044..0.047 rows=10 loops=1)
+                    Index Cond: (warehouse = 2)
+                    Heap Fetches: 0
+                    Buffers: shared hit=4
+Planning:
+  Buffers: shared hit=104
+Planning Time: 0.556 ms
+Execution Time: 0.146 ms
