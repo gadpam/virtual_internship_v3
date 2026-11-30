@@ -1,0 +1,31 @@
+Limit  (cost=9074.06..9074.11 rows=20 width=36) (actual time=71.677..71.906 rows=20 loops=1)
+  Buffers: shared hit=2713
+  ->  Sort  (cost=9074.06..9076.56 rows=1000 width=36) (actual time=71.676..71.903 rows=20 loops=1)
+        Sort Key: (sum(amount)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=2713
+        ->  Finalize GroupAggregate  (cost=8912.45..9047.45 rows=1000 width=36) (actual time=70.029..71.339 rows=1000 loops=1)
+              Group Key: product_id
+              Buffers: shared hit=2710
+              ->  Gather Merge  (cost=8912.45..9027.45 rows=1000 width=36) (actual time=70.018..70.534 rows=2000 loops=1)
+                    Workers Planned: 1
+                    Workers Launched: 1
+                    Buffers: shared hit=2710
+                    ->  Sort  (cost=7912.44..7914.94 rows=1000 width=36) (actual time=68.284..68.335 rows=1000 loops=2)
+                          Sort Key: product_id
+                          Sort Method: quicksort  Memory: 118kB
+                          Buffers: shared hit=2710
+                          Worker 0:  Sort Method: quicksort  Memory: 118kB
+                          ->  Partial HashAggregate  (cost=7850.11..7862.61 rows=1000 width=36) (actual time=67.840..68.063 rows=1000 loops=2)
+                                Group Key: product_id
+                                Batches: 1  Memory Usage: 577kB
+                                Buffers: shared hit=2703
+                                Worker 0:  Batches: 1  Memory Usage: 577kB
+                                ->  Parallel Seq Scan on sniff_events  (cost=0.00..6379.54 rows=294114 width=10) (actual time=0.009..21.492 rows=250000 loops=2)
+                                      Filter: (warehouse = 1)
+                                      Rows Removed by Filter: 5
+                                      Buffers: shared hit=2703
+Planning:
+  Buffers: shared hit=104
+Planning Time: 0.326 ms
+Execution Time: 72.019 ms

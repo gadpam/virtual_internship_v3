@@ -1,0 +1,6 @@
+SELECT product_id, sum(amount) AS amount
+FROM load201.movements
+WHERE period BETWEEN DATE '2026-01-08' AND DATE '2026-01-14'
+GROUP BY product_id
+ORDER BY amount DESC
+LIMIT 20;

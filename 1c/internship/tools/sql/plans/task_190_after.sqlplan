@@ -1,0 +1,28 @@
+Nested Loop  (cost=1317.62..1463.44 rows=20 width=115) (actual time=6.621..6.683 rows=20 loops=1)
+  Buffers: shared hit=186
+  CTE agg
+    ->  HashAggregate  (cost=1068.65..1136.54 rows=3879 width=100) (actual time=4.556..5.659 rows=2500 loops=1)
+          Group Key: movements.product_id
+          Batches: 1  Memory Usage: 2769kB
+          Buffers: shared hit=120
+          ->  Index Only Scan using perf190_movements_period_wh_product_idx on movements  (cost=0.42..1007.38 rows=4902 width=20) (actual time=0.019..2.259 rows=4795 loops=1)
+                Index Cond: ((period >= '2026-01-08'::date) AND (period <= '2026-01-14'::date))
+                Filter: (warehouse = ANY ('{1,2,3,4,5}'::integer[]))
+                Rows Removed by Filter: 14385
+                Heap Fetches: 0
+                Buffers: shared hit=120
+  ->  Limit  (cost=180.80..180.85 rows=20 width=100) (actual time=6.599..6.601 rows=20 loops=1)
+        Buffers: shared hit=126
+        ->  Sort  (cost=180.80..190.50 rows=3879 width=100) (actual time=6.598..6.599 rows=20 loops=1)
+              Sort Key: agg.amount DESC, agg.product_id
+              Sort Method: top-N heapsort  Memory: 27kB
+              Buffers: shared hit=126
+              ->  CTE Scan on agg  (cost=0.00..77.58 rows=3879 width=100) (actual time=4.558..6.267 rows=2500 loops=1)
+                    Buffers: shared hit=120
+  ->  Index Scan using products_pkey on products p  (cost=0.29..7.30 rows=1 width=19) (actual time=0.004..0.004 rows=1 loops=20)
+        Index Cond: (id = agg.product_id)
+        Buffers: shared hit=60
+Planning:
+  Buffers: shared hit=204
+Planning Time: 0.607 ms
+Execution Time: 6.942 ms

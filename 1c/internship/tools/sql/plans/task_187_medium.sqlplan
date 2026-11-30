@@ -1,0 +1,26 @@
+Finalize GroupAggregate  (cost=1240.50..13862.47 rows=1 width=53) (actual time=43.399..43.647 rows=1 loops=1)
+  Buffers: shared hit=7824
+  ->  Gather  (cost=1240.50..13862.44 rows=2 width=53) (actual time=43.383..43.635 rows=3 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=7824
+        ->  Partial GroupAggregate  (cost=240.50..12862.24 rows=1 width=53) (actual time=38.469..38.472 rows=1 loops=3)
+              Buffers: shared hit=7824
+              ->  Hash Join  (cost=240.50..12856.98 rows=2100 width=27) (actual time=1.258..34.120 rows=16667 loops=3)
+                    Hash Cond: (m.product_id = p.id)
+                    Buffers: shared hit=7824
+                    ->  Parallel Seq Scan on movements m  (cost=0.00..12561.33 rows=21000 width=10) (actual time=0.013..29.856 rows=16667 loops=3)
+                          Filter: (warehouse = 7)
+                          Rows Removed by Filter: 316667
+                          Buffers: shared hit=7353
+                    ->  Hash  (cost=228.00..228.00 rows=1000 width=25) (actual time=1.144..1.145 rows=1000 loops=3)
+                          Buckets: 1024  Batches: 1  Memory Usage: 67kB
+                          Buffers: shared hit=309
+                          ->  Seq Scan on products p  (cost=0.00..228.00 rows=1000 width=25) (actual time=0.011..0.964 rows=1000 loops=3)
+                                Filter: (category = 'Категория-7'::text)
+                                Rows Removed by Filter: 9000
+                                Buffers: shared hit=309
+Planning:
+  Buffers: shared hit=228
+Planning Time: 0.485 ms
+Execution Time: 43.719 ms
